@@ -20,8 +20,15 @@ The analysis tackles several real-world data challenges present in the dataset, 
 * **Data Transformation:** Converting object types to datetime objects, mapping categorical variables, and structuring data for analysis.
 * **Exploratory Analysis:** Examining transaction volumes, tracking successful vs. canceled orders, and identifying top-performing product categories.
 
-## 🚀 Key Insights Documented
-*(Tip: Add 2-3 quick bullet points here of what you actually found once you finish your notebook! For example:)*
-* Identified the most preferred payment methods used by Pakistani consumers.
-* Analyzed the peak purchasing months and days of the week.
-* Isolated and cleaned a significant percentage of missing/corrupted rows.
+## 📊 Key Insights Documented
+
+### 🧹 Data Cleaning & Preprocessing Benchmarks
+* **Null Row Removal:** Erased nearly half a million completely empty structural rows (`NaN` blocks) at the bottom of the dataset, successfully reducing the raw file size down to 584,524 authentic transaction records.
+* **Mixed Schema Resolution:** Identified and corrected `DtypeWarning` alerts by explicitly casting columns like `item_id`, `qty_ordered`, and `grand_total` to numeric types, and standardizing the transaction timestamps into uniform Python `datetime` objects.
+* **Category Correction:** Resolved spelling inconsistencies and placeholder formats (such as string `\N` tags) within the product category and sales commission code columns to achieve structured data schema alignment.
+
+### 📈 Exploratory Business Insights
+* **Dominant Payment Architecture:** Cash on Delivery (COD) emerges as the absolute majority choice for payment frequency across Pakistani online shoppers, significantly outpacing digital counterparts like EasyPaisa, JazzCash, and Credit Cards.
+* **High-Volume Drivers:** *Mobiles & Tablets* along with *Women's Fashion* dominate total sales volume and overall revenue metrics, identifying them as the foundational anchor categories for the local digital economy.
+* **Order Status Vulnerability:** Uncovered a high rate of non-completion within the order lifestyle, showcasing a steep percentage of transactions ending in `canceled` or `order_refunded` states rather than `complete`.
+* **Seasonality Spikes:** Temporal analysis reveals consistent transaction spikes corresponding directly with major localized commercial activities, notably around Eid holiday shopping windows and end-of-year digital discount events.
